@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="es"> <!-- Define el lenguaje del documento -->
+<head>
+    <meta charset="UTF-8"> <!-- Codificación para caracteres especiales -->
+    <meta name="viewport" content="width=device-width, initial-scale=1.0"> <!-- Responsive design -->
+    <title>Netflix Clone - Proyecto Senior</title>
+    <link rel="stylesheet" href="style.css"> <!-- Enlace a estilos -->
+</head>
+<body class="dark-mode"> <!-- Clase inicial para el modo oscuro -->
+
+    <!-- BARRA DE NAVEGACIÓN -->
+    <header id="navbar">
+        <div class="logo" id="home-logo" style="cursor: pointer;">NETFLIX</div>
+        
+        <nav class="nav-controls">
+            <!-- BUSCADOR INTELIGENTE: El JS escuchará cada tecla escrita aquí -->
+            <input type="text" id="search-input" placeholder="Buscar películas...">
+            
+            <!-- FILTRO DE GÉNEROS: Se llenará dinámicamente desde la API -->
+            <select id="genre-filter">
+                <option value="">Todos los Géneros</option>
+            </select>
+
+            <!-- BOTÓN DE MODO CLARO/OSCURO -->
+            <button id="theme-toggle" title="Cambiar Tema">🌙</button>
+            
+            <!-- BOTÓN PARA VER FAVORITOS (Autoría) -->
+            <button id="view-favorites" class="btn-fav">Mis Favoritos ❤️</button>
+            <!-- AGREGAR ESTO DENTRO DE <nav class="nav-controls"> -->
+            <select id="rating-filter"> <!-- Selector para filtrar por puntuación mínima -->
+            <option value="">Cualquier puntuación</option>
+            <option value="8">Más de 8 ⭐</option>
+            <option value="7">Más de 7 ⭐</option>
+            <option value="6">Más de 6 ⭐</option>
+            <option value="5">Más de 5 ⭐</option>
+            </select>
+
+            <!-- BUSCA EL HEADER Y AGREGA ESTE BOTÓN DESPUÉS DEL DE FAVORITOS -->
+            <button id="random-movie" class="btn-surprise">🎲 Sorpréndeme</button>
+        </nav>
+    </header>
+
+    <!-- CONTENIDO PRINCIPAL -->
+    <main>
+        <h1 id="section-title">Películas Populares</h1>
+        
+        <!-- GRID DINÁMICO: Aquí se inyectan las tarjetas de películas -->
+        <div id="movie-grid" class="grid"></div>
+        
+        <!-- ELEMENTO CENTINELA: Detecta cuándo llegamos al final para el Infinite Scroll -->
+        <div id="scroll-anchor"></div>
+    </main>
+
+    <!-- MODAL DE DETALLE (Página de Detalle flotante) -->
+    <div id="movie-modal" class="modal hidden">
+        <!-- Fondo oscuro del modal -->
+        <div class="modal-overlay"></div> 
+        
+        <div class="modal-content">
+            <!-- BOTÓN CERRAR: La "X" funcional -->
+            <span id="close-modal" class="close-button">&times;</span>
+            
+            <!-- CONTENEDOR DE INFORMACIÓN: JS llenará esto con la API -->
+            <div id="modal-body"></div>
+        </div>
+    </div>
+
+    <script src="script.js"></script> <!-- Lógica de la aplicación -->
+</body>
+</html>

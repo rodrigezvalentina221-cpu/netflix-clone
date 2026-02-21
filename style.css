@@ -1,0 +1,172 @@
+/* VARIABLES DE DISEÑO: Facilitan el Dark/Light Mode */
+:root {
+    --bg-color: #141414;        /* Fondo oscuro Netflix */
+    --text-color: #ffffff;      /* Texto blanco */
+    --accent-color: #e50914;    /* Rojo corporativo */
+    --card-bg: #1f1f1f;         /* Fondo de tarjetas */
+}
+
+/* CLASE PARA MODO CLARO */
+.light-mode {
+    --bg-color: #f5f5f5;
+    --text-color: #141414;
+    --card-bg: #ffffff;
+}
+
+/* Estilo para el ancla del scroll infinito */
+#scroll-anchor {
+    height: 50px; /* Pequeño espacio al final para activar la carga */
+    width: 100%;
+}
+
+/* RESET GENERAL */
+* { margin: 0; padding: 0; box-sizing: border-box; }
+
+body {
+    background-color: var(--bg-color);
+    color: var(--text-color);
+    font-family: 'Helvetica Neue', Arial, sans-serif;
+    transition: background 0.3s ease; /* Transición suave de colores */
+}
+
+/* HEADER: Sticky y Responsive */
+header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 20px 4%;
+    background: rgba(0,0,0,0.8);
+    position: sticky;
+    top: 0;
+    z-index: 1000;
+}
+
+/* GRID RESPONSIVE: Usa CSS Grid auto-fill */
+.grid {
+    display: grid;
+    /* Mínimo 180px, máximo 1 fracción del espacio disponible */
+    grid-template-columns: repeat(auto-fill, minmax(180px, 1fr));
+    gap: 20px;
+    padding: 40px 4%;
+}
+
+/* TARJETAS DE PELÍCULA CON ANIMACIÓN (Autoría) */
+.movie-card {
+    background: var(--card-bg);
+    border-radius: 8px;
+    overflow: hidden;
+    cursor: pointer;
+    transition: transform 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275); /* Efecto elástico */
+}
+
+.movie-card:hover { transform: scale(1.08); z-index: 10; }
+
+.movie-card img { width: 100%; display: block; }
+
+/* MODAL DE DETALLES */
+.modal {
+    position: fixed;
+    top: 0; left: 0;
+    width: 100%; height: 100%;
+    z-index: 2000;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+.modal-overlay {
+    position: absolute;
+    width: 100%; height: 100%;
+    background: rgba(0,0,0,0.9); /* Fondo translúcido */
+}
+
+.modal-content {
+    position: relative;
+    background: var(--bg-color);
+    width: 90%; max-width: 800px;
+    max-height: 90vh;
+    padding: 30px;
+    border-radius: 12px;
+    overflow-y: auto; /* Scroll si el contenido es largo */
+}
+
+.close-button {
+    position: absolute;
+    top: 15px; right: 20px;
+    font-size: 30px;
+    cursor: pointer;
+    color: var(--accent-color);
+}
+
+.hidden { display: none !important; } /* Oculta elementos */
+
+/* BOTÓN SORPRÉNDEME: Diseño llamativo con degradado */
+.btn-surprise {
+    background: linear-gradient(45deg, #e50914, #ffb1b1); /* Degradado rojo a rosa */
+    color: white;
+    border: none;
+    padding: 8px 15px;
+    border-radius: 20px;
+    cursor: pointer;
+    font-weight: bold;
+    transition: 0.3s;
+    box-shadow: 0 0 10px rgba(229, 9, 20, 0.4);
+}
+
+.btn-surprise:hover {
+    transform: translateY(-3px) scale(1.05); /* Levanta el botón al pasar el mouse */
+    box-shadow: 0 5px 15px rgba(229, 9, 20, 0.6);
+}
+
+/* ANIMACIÓN DE ENTRADA: Las tarjetas aparecerán subiendo y aclarando */
+@keyframes fadeInUp {
+    from {
+        opacity: 0;
+        transform: translateY(30px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+.movie-card {
+    /* ... (mantén tus estilos anteriores y agrega esta línea) ... */
+    animation: fadeInUp 0.6s ease-out forwards;
+}
+
+/* EFECTO "SKELETON" (Opcional): Color de fondo mientras carga la imagen */
+.movie-card img {
+    background-color: #333;
+    min-height: 250px;
+}
+
+/* MEDIA QUERY: Ajustes para dispositivos móviles (menos de 600px) */
+@media (max-width: 600px) {
+    header {
+        flex-direction: column; /* Logo arriba, filtros abajo */
+        height: auto;
+        padding: 15px;
+    }
+
+    .nav-controls {
+        flex-direction: column; /* Buscador y filtros uno sobre otro */
+        width: 100%;
+        gap: 10px;
+        margin-top: 15px;
+    }
+
+    #search-input, #genre-filter, #rating-filter {
+        width: 100%; /* Ocupan todo el ancho en celular */
+    }
+
+    .grid {
+        grid-template-columns: repeat(2, 1fr); /* 2 columnas en celular para que no sean tan pequeñas */
+        gap: 10px;
+    }
+
+    .modal-content {
+        width: 95%;
+        padding: 15px;
+    }
+}
